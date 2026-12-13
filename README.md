@@ -25,13 +25,14 @@ Then configure your `.env`:
 
 ```env
 INFOMANIAK_API_TOKEN=your_oauth2_api_token_here
-INFOMANIAK_AI_BASE_URL=https://api.infomaniak.com/1/ai
+INFOMANIAK_AI_PRODUCT_ID=your_ai_product_id   # php artisan euria:products
+INFOMANIAK_AI_BASE_URL=https://api.infomaniak.com
 EURIA_DEFAULT_TEXT_MODEL=mixtral
 EURIA_DEFAULT_EMBEDDING_MODEL=text-embedding-3-small
-EURIA_DEFAULT_IMAGE_MODEL=sdxl
-EURIA_DEFAULT_AUDIO_MODEL=whisper-1
+EURIA_DEFAULT_IMAGE_MODEL=sdxl_lightning
+EURIA_DEFAULT_AUDIO_MODEL=whisper
 EURIA_TIMEOUT=60
-EURIA_IMAGE_FORMAT=square
+EURIA_IMAGE_FORMAT=1024x1024
 EURIA_EVENTS_ENABLED=true
 ```
 

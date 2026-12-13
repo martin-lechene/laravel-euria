@@ -27,12 +27,14 @@ class TextDriver
             'messages' => empty($messages)
                 ? [['role' => 'user', 'content' => $prompt]]
                 : $messages,
+            // L'API Infomaniak diffuse par défaut (stream=true) : on demande explicitement une réponse complète.
+            'stream' => false,
         ], $options);
 
         if ($schema !== null) {
             $payload['response_format'] = [
                 'type' => 'json_schema',
-                'json_schema' => ['schema' => $schema],
+                'json_schema' => ['name' => 'response', 'schema' => $schema],
             ];
         }
 
@@ -40,7 +42,7 @@ class TextDriver
             $payload['tools'] = $tools;
         }
 
-        $data = $this->client->post('/openai/chat/completions', $payload);
+        $data = $this->client->post('/2/ai/{product_id}/openai/v1/chat/completions', $payload);
 
         if (isset($data['usage']) && is_array($data['usage'])) {
             /** @var array $usage */

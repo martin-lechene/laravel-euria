@@ -12,11 +12,14 @@ class AudioResponse implements Stringable
 
     public readonly ?float $duration;
 
+    public readonly ?string $batchId;
+
     public function __construct(array $data)
     {
-        $this->text = $data['text'] ?? '';
+        $this->text = (string) ($data['text'] ?? '');
         $this->language = $data['language'] ?? null;
-        $this->duration = $data['duration'] ?? null;
+        $this->duration = isset($data['duration']) ? (float) $data['duration'] : null;
+        $this->batchId = $data['batch_id'] ?? null;
     }
 
     public function __toString(): string

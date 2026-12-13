@@ -26,7 +26,7 @@ class StreamDriver
             'stream' => true,
         ], $options);
 
-        foreach ($this->client->postStream('/openai/chat/completions', $payload) as $chunk) {
+        foreach ($this->client->postStream('/2/ai/{product_id}/openai/v1/chat/completions', $payload) as $chunk) {
             /** @var array $chunk */
             $content = $chunk['choices'][0]['delta']['content'] ?? null;
             if ($content !== null) {

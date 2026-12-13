@@ -18,11 +18,20 @@ class ImageDriver
     ): ImageResponse {
         $model ??= config('euria.defaults.image', 'sdxl');
 
-        $data = $this->client->post('/openai/images/generations', array_merge([
+        // « count » et « format » sont des alias historiques de « n » et « size ».
+        $aliases = ['count' => 'n', 'format' => 'size'];
+        foreach ($aliases as $alias => $target) {
+            if (array_key_exists($alias, $options)) {
+                $options[$target] ??= $options[$alias];
+                unset($options[$alias]);
+            }
+        }
+
+        $data = $this->client->post('/1/ai/{product_id}/openai/images/generations', array_merge([
             'prompt' => $prompt,
             'model' => $model,
-            'n' => $options['count'] ?? config('euria.image.default_count', 1),
-            'size' => $options['format'] ?? config('euria.image.default_format', 'square'),
+            'n' => config('euria.image.default_count', 1),
+            'size' => config('euria.image.default_format', '1024x1024'),
         ], $options));
 
         return new ImageResponse($data);
