@@ -37,7 +37,7 @@ class AgentRunner
 
         $response = Euria::model($model ?? '')->timeout($timeout)->text(
             $message,
-            array_merge($options, $schema ? ['schema' => $schema] : [])
+            array_merge($options, ['messages' => $messages], $schema ? ['schema' => $schema] : [])
         );
 
         return $response;

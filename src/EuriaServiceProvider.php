@@ -4,6 +4,7 @@ namespace MartinLechene\Euria;
 
 use Illuminate\Support\ServiceProvider;
 use MartinLechene\Euria\Console\ListModelsCommand;
+use MartinLechene\Euria\Console\ListProductsCommand;
 use MartinLechene\Euria\Console\MakeAgentCommand;
 use MartinLechene\Euria\Console\TestConnectionCommand;
 
@@ -38,6 +39,7 @@ class EuriaServiceProvider extends ServiceProvider
             $this->commands([
                 MakeAgentCommand::class,
                 ListModelsCommand::class,
+                ListProductsCommand::class,
                 TestConnectionCommand::class,
             ]);
         }

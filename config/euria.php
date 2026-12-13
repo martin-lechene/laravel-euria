@@ -13,11 +13,21 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | AI Services product id
+    |--------------------------------------------------------------------------
+    | Required by every route (/2/ai/{product_id}/...). List yours with
+    | `php artisan euria:products` or GET /1/ai.
+    */
+
+    'product_id' => env('INFOMANIAK_AI_PRODUCT_ID'),
+
+    /*
+    |--------------------------------------------------------------------------
     | Infomaniak AI Services API Base URL
     |--------------------------------------------------------------------------
     */
 
-    'base_url' => env('INFOMANIAK_AI_BASE_URL', 'https://api.infomaniak.com/1/ai'),
+    'base_url' => env('INFOMANIAK_AI_BASE_URL', 'https://api.infomaniak.com'),
 
     /*
     |--------------------------------------------------------------------------
@@ -26,10 +36,11 @@ return [
     */
 
     'defaults' => [
-        'text'       => env('EURIA_DEFAULT_TEXT_MODEL', 'mixtral'),
-        'embedding'  => env('EURIA_DEFAULT_EMBEDDING_MODEL', 'text-embedding-3-small'),
-        'image'      => env('EURIA_DEFAULT_IMAGE_MODEL', 'sdxl'),
-        'audio'      => env('EURIA_DEFAULT_AUDIO_MODEL', 'whisper-1'),
+        'text' => env('EURIA_DEFAULT_TEXT_MODEL', 'mixtral'),
+        'embedding' => env('EURIA_DEFAULT_EMBEDDING_MODEL', 'text-embedding-3-small'),
+        'image' => env('EURIA_DEFAULT_IMAGE_MODEL', 'sdxl_lightning'),
+        'audio' => env('EURIA_DEFAULT_AUDIO_MODEL', 'whisper'),
+        'rerank' => env('EURIA_DEFAULT_RERANK_MODEL', 'BAAI/bge-reranker-v2-m3'),
     ],
 
     /*
@@ -47,8 +58,8 @@ return [
     */
 
     'image' => [
-        'default_format' => env('EURIA_IMAGE_FORMAT', 'square'),
-        'default_count'  => 1,
+        'default_format' => env('EURIA_IMAGE_FORMAT', '1024x1024'),
+        'default_count' => 1,
     ],
 
     /*
@@ -58,7 +69,7 @@ return [
     */
 
     'conversations' => [
-        'table'   => 'euria_conversations',
+        'table' => 'euria_conversations',
         'messages_table' => 'euria_conversation_messages',
     ],
 
