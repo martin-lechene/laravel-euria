@@ -11,14 +11,14 @@
     ],
     "require": {
         "php": "^8.2",
-        "illuminate/contracts": "^11.0|^12.0|^13.0",
-        "illuminate/support": "^11.0|^12.0|^13.0",
-        "illuminate/http": "^11.0|^12.0|^13.0",
+        "illuminate/contracts": "^12.0|^13.0",
+        "illuminate/support": "^12.0|^13.0",
+        "illuminate/http": "^12.0|^13.0",
         "guzzlehttp/guzzle": "^7.0"
     },
     "require-dev": {
-        "laravel/framework": "^11.0|^12.0|^13.0",
-        "orchestra/testbench": "^9.0|^10.0|^11.0",
+        "laravel/framework": "^12.0|^13.0",
+        "orchestra/testbench": "^10.0|^11.0",
         "pestphp/pest": "^2.0|^3.0|^4.0",
         "pestphp/pest-plugin-laravel": "^2.0|^3.0|^4.0",
         "phpstan/phpstan": "^1.10|^2.0",
