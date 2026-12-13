@@ -19,17 +19,21 @@ jobs:
         exclude:
           - php: '8.1'
             laravel: '13.*'
+          - php: '8.2'
+            laravel: '13.*'
+          - php: '8.1'
+            laravel: '12.*'
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
 
       - name: Setup PHP
-        uses: shivammathur/setup-php@v2
+        uses: shivammathur/setup-php@bf6b4fbd49ca58e4608c9c89fba0b8d90bd2a39f # 2.35.5
         with:
           php-version: ${{ matrix.php }}
           extensions: mbstring, json, curl
-          coverage: xdebug
+          coverage: pcov
 
       - name: Install dependencies
         run: |
