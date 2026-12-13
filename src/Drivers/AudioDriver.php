@@ -56,13 +56,13 @@ class AudioDriver
         foreach ($options as $name => $value) {
             if (is_array($value)) {
                 foreach ($value as $item) {
-                    $multipart[] = ['name' => $name . '[]', 'contents' => (string) $item];
+                    $multipart[] = ['name' => $name . '[]', 'contents' => is_scalar($item) ? (string) $item : ''];
                 }
 
                 continue;
             }
 
-            $multipart[] = ['name' => (string) $name, 'contents' => is_bool($value) ? ($value ? 'true' : 'false') : (string) $value];
+            $multipart[] = ['name' => (string) $name, 'contents' => is_bool($value) ? ($value ? 'true' : 'false') : (is_scalar($value) ? (string) $value : '')];
         }
 
         $data = $this->client->postMultipart('/1/ai/{product_id}/openai/audio/transcriptions', $multipart);

@@ -14,9 +14,9 @@ class ListModelsCommand extends Command
 
     public function handle(EuriaManager $euria): int
     {
+        $family = (string) $this->argument('family');
+
         try {
-            /** @var string $family */
-            $family = $this->argument('family');
             $models = $euria->models($family);
         } catch (Exception $e) {
             $this->error('Error: ' . $e->getMessage());
@@ -24,7 +24,7 @@ class ListModelsCommand extends Command
             return 1;
         }
 
-        $this->info('Available Infomaniak AI Services models (' . $this->argument('family') . '):');
+        $this->info("Available Infomaniak AI Services models ({$family}):");
         $this->table(
             ['Model', 'Owner'],
             array_map(fn ($model) => [$model['id'] ?? '?', $model['owned_by'] ?? ''], $models),

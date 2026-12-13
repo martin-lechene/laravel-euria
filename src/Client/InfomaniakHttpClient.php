@@ -70,7 +70,7 @@ class InfomaniakHttpClient
                 throw new EuriaException('Infomaniak AI product id missing: set INFOMANIAK_AI_PRODUCT_ID (see GET /1/ai).');
             }
 
-            $endpoint = str_replace('{product_id}', (string) $productId, $endpoint);
+            $endpoint = str_replace('{product_id}', is_scalar($productId) ? (string) $productId : '', $endpoint);
         }
 
         return ltrim($endpoint, '/');
