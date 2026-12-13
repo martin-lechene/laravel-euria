@@ -14,7 +14,8 @@ class ListModelsCommand extends Command
 
     public function handle(EuriaManager $euria): int
     {
-        $family = (string) $this->argument('family');
+        $argument = $this->argument('family');
+        $family = is_string($argument) ? $argument : 'openai';
 
         try {
             $models = $euria->models($family);
