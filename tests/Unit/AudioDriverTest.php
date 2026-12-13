@@ -26,7 +26,14 @@ it('transcribes audio correctly', function () {
     $prop->setValue($client, $guzzle);
 
     $driver = new AudioDriver($client);
-    $response = $driver->transcribe('/tmp/test.mp3');
+    $path = tempnam(sys_get_temp_dir(), 'euria-audio');
+    file_put_contents($path, 'fake-audio');
+
+    try {
+        $response = $driver->transcribe($path);
+    } finally {
+        @unlink($path);
+    }
 
     expect($response)->toBeInstanceOf(AudioResponse::class)
         ->and((string) $response)->toBe('Hello world')
