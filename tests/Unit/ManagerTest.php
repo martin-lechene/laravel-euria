@@ -7,11 +7,11 @@ use MartinLechene\Euria\Facades\Euria;
 use MartinLechene\Euria\Tools\Tool;
 use MartinLechene\Euria\Tools\ToolRegistry;
 
-function euriaManager($test, array $responses, ?array &$history = null): EuriaManager
+function euriaManager(array $responses, ?array &$history = null): EuriaManager
 {
     $client = euriaClient($responses, $history);
 
-    return new class($test->app, $client) extends EuriaManager
+    return new class(app(), $client) extends EuriaManager
     {
         public function __construct($app, protected $fakeClient)
         {
@@ -26,7 +26,7 @@ function euriaManager($test, array $responses, ?array &$history = null): EuriaMa
 }
 
 it('routes manager calls to the right drivers', function () {
-    $manager = euriaManager($this, [
+    $manager = euriaManager([
         euriaJson(['model' => 'm', 'choices' => [['message' => ['content' => 'Bonjour']]], 'usage' => ['total_tokens' => 1]]),
         new Response(200, [], "data: {\"choices\":[{\"delta\":{\"content\":\"A\"}}]}\n\ndata: [DONE]\n\n"),
         euriaJson(['data' => [['embedding' => [0.1]]], 'usage' => []]),
@@ -54,7 +54,7 @@ it('routes manager calls to the right drivers', function () {
 it('transcribes through the manager', function () {
     $path = tempnam(sys_get_temp_dir(), 'euria');
     file_put_contents($path, 'a');
-    $manager = euriaManager($this, [
+    $manager = euriaManager([
         euriaJson(['batch_id' => 'b']),
         euriaJson(['data' => ['status' => 'success', 'data' => 'ok']]),
     ]);
