@@ -48,18 +48,19 @@ class EuriaManager extends Manager
         $token = $this->overrideToken ?? config('euria.api_token');
         $baseUrl = config('euria.base_url');
         $timeout = $this->overrideTimeout ?? config('euria.timeout', 60);
-        
+
         /** @var string $tokenValue */
         $tokenValue = is_string($token) ? $token : '';
         /** @var string $baseUrlValue */
         $baseUrlValue = is_string($baseUrl) ? $baseUrl : '';
         /** @var int $timeoutValue */
         $timeoutValue = is_int($timeout) ? $timeout : 60;
-        
+
         $client = new InfomaniakHttpClient($tokenValue, $baseUrlValue, $timeoutValue);
-        $this->overrideToken   = null;
-        $this->overrideModel   = null;
+        $this->overrideToken = null;
+        $this->overrideModel = null;
         $this->overrideTimeout = null;
+
         return $client;
     }
 

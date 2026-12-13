@@ -26,10 +26,10 @@ return [
     */
 
     'defaults' => [
-        'text'       => env('EURIA_DEFAULT_TEXT_MODEL', 'mixtral'),
-        'embedding'  => env('EURIA_DEFAULT_EMBEDDING_MODEL', 'text-embedding-3-small'),
-        'image'      => env('EURIA_DEFAULT_IMAGE_MODEL', 'sdxl'),
-        'audio'      => env('EURIA_DEFAULT_AUDIO_MODEL', 'whisper-1'),
+        'text' => env('EURIA_DEFAULT_TEXT_MODEL', 'mixtral'),
+        'embedding' => env('EURIA_DEFAULT_EMBEDDING_MODEL', 'text-embedding-3-small'),
+        'image' => env('EURIA_DEFAULT_IMAGE_MODEL', 'sdxl'),
+        'audio' => env('EURIA_DEFAULT_AUDIO_MODEL', 'whisper-1'),
     ],
 
     /*
@@ -48,7 +48,7 @@ return [
 
     'image' => [
         'default_format' => env('EURIA_IMAGE_FORMAT', 'square'),
-        'default_count'  => 1,
+        'default_count' => 1,
     ],
 
     /*
@@ -58,7 +58,7 @@ return [
     */
 
     'conversations' => [
-        'table'   => 'euria_conversations',
+        'table' => 'euria_conversations',
         'messages_table' => 'euria_conversation_messages',
     ],
 

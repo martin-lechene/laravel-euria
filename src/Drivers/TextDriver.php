@@ -46,10 +46,10 @@ class TextDriver
             /** @var array $usage */
             $usage = $data['usage'];
             event(new TokensUsed(
-                promptTokens:     (int) ($usage['prompt_tokens'] ?? 0),
+                promptTokens: (int) ($usage['prompt_tokens'] ?? 0),
                 completionTokens: (int) ($usage['completion_tokens'] ?? 0),
-                totalTokens:      (int) ($usage['total_tokens'] ?? 0),
-                model:            is_string($model) ? $model : '',
+                totalTokens: (int) ($usage['total_tokens'] ?? 0),
+                model: is_string($model) ? $model : '',
             ));
         }
 

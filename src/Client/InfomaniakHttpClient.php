@@ -107,7 +107,7 @@ class InfomaniakHttpClient
 
         $response = $this->guzzle->post(ltrim($endpoint, '/'), [
             RequestOptions::MULTIPART => $multipart,
-            RequestOptions::HEADERS => ['Authorization' => 'Bearer '.$this->token],
+            RequestOptions::HEADERS => ['Authorization' => 'Bearer ' . $this->token],
         ]);
 
         /** @var array $data */
@@ -121,7 +121,7 @@ class InfomaniakHttpClient
     protected function headers(): array
     {
         return [
-            'Authorization' => 'Bearer '.$this->token,
+            'Authorization' => 'Bearer ' . $this->token,
             'Content-Type' => 'application/json',
             'Accept' => 'application/json',
         ];
